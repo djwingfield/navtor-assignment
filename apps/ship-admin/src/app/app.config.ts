@@ -7,6 +7,8 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
+import { provideStore } from '@ngrx/store';
+
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -20,5 +22,6 @@ export const appConfig: ApplicationConfig = {
         preset: Aura,
       },
     }),
+    provideStore(),
   ],
 };
