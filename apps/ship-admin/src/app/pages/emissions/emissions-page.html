@@ -1,8 +1,7 @@
 <div class="emissions-container">
   <h2>Emmissions</h2>
 
-  @let vessels = vessels$ | async; @if(error$ | async; as error) { {{ error }} }
-  @else if (vessels) {
+  @if(error$ | async; as error) { {{ error }} } @else {
   <p-floatlabel class="w-full" variant="in">
     <p-select
       inputId="selectedVesselLabel"
@@ -10,7 +9,7 @@
       [formControl]="selectedVessel"
       [loading]="loading$ | async"
       [disabled]="!!(loading$ | async)"
-      [options]="vessels"
+      [options]="(vessels$ | async) ?? undefined"
       optionLabel="name"
     ></p-select>
     <label for="selectedVesselLabel">Select Vessel</label>
