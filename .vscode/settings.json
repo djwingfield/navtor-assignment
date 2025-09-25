@@ -1,3 +1,4 @@
 {
-  "cSpell.words": ["Navtor"]
+  "cSpell.words": ["Navtor"],
+  "eslint.validate": ["json"]
 }
