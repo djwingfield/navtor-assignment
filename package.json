@@ -2,7 +2,9 @@
   "name": "@navtor-assignment/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "ship-admin:e2e:watch": "nx watch --projects=ship-admin --i -- nx e2e ship-admin-e2e"
+  },
   "private": true,
   "dependencies": {
     "@angular/common": "^20.3.0",
