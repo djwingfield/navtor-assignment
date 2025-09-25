@@ -2,8 +2,10 @@ import { createReducer, on } from '@ngrx/store';
 import { Vessel } from '../types/vessel.dto';
 import { VesselActions } from './actions';
 
+export const VESSELS_FEATURE_KEY = 'vessels';
+
 export interface VesselState {
-  vessels: Vessel[] | undefined;
+  vessels: Vessel[];
   selectedVesselId: string | undefined;
   loading: boolean;
   hasLoaded: boolean;

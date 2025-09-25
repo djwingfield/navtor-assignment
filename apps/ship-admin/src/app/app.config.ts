@@ -8,6 +8,7 @@ import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
 
 import { appRoutes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
@@ -27,6 +28,7 @@ export const appConfig: ApplicationConfig = {
       },
     }),
     provideStore(),
+    provideEffects(),
     provideHttpClient(),
   ],
 };

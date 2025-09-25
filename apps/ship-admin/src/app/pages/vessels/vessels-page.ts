@@ -1,24 +1,31 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { VesselsHttpService } from '@navtor-assignment/vessels/data';
-import { shareReplay } from 'rxjs';
+import {
+  selectAllVessels,
+  selectVesselsError,
+  selectVesselsLoading,
+  VesselActions,
+} from '@navtor-assignment/vessels/data';
 import { AgGridAngular } from 'ag-grid-angular';
 import { ColDef, colorSchemeDark, themeQuartz } from 'ag-grid-community';
+import { Store } from '@ngrx/store';
+import { ProgressSpinnerModule } from 'primeng/progressspinner';
 
 @Component({
   selector: 'app-vessels-page',
-  imports: [AsyncPipe, AgGridAngular],
+  imports: [AsyncPipe, AgGridAngular, ProgressSpinnerModule],
   templateUrl: './vessels-page.html',
   styleUrl: './vessels-page.scss',
 })
 export class VesselsPage {
-  private readonly vesselsHttpService = inject(VesselsHttpService);
-  public readonly vessels$ = this.vesselsHttpService
-    .getVessels()
-    .pipe(shareReplay(1));
-  public readonly gridTheme = themeQuartz.withPart(colorSchemeDark);
+  private readonly store = inject(Store);
 
-  vesselColumns: ColDef[] = [
+  public readonly loading$ = this.store.select(selectVesselsLoading);
+  public readonly vessels$ = this.store.select(selectAllVessels);
+  public readonly error$ = this.store.select(selectVesselsError);
+
+  public readonly gridTheme = themeQuartz.withPart(colorSchemeDark);
+  public readonly vesselColumns: ColDef[] = [
     { field: 'name' },
     { field: 'type' },
     { field: 'length' },
@@ -28,4 +35,8 @@ export class VesselsPage {
     { field: 'deadweight' },
     { field: 'gross_tonnage' },
   ];
+
+  constructor() {
+    this.store.dispatch(VesselActions.loadVessels());
+  }
 }
