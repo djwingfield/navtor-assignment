@@ -10,5 +10,8 @@ import { MenuItem } from 'primeng/api';
   styleUrl: './app.scss',
 })
 export class App {
-  menuItems: MenuItem[] = [{ label: 'Vessels' }, { label: 'Emissions' }];
+  menuItems: MenuItem[] = [
+    { label: 'Vessels', routerLink: 'vessels' },
+    { label: 'Emissions' },
+  ];
 }
