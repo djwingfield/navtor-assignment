@@ -1,9 +1,10 @@
 <div class="vessels-container">
   <h2>Vessels</h2>
 
-  @for (vessel of vessels$ | async; track $index) {
-  <h3>{{ vessel.name }}</h3>
-  <p>Type: {{ vessel.type }}</p>
-  <p>ID: {{ vessel.id }}</p>
-  }
+  <ag-grid-angular
+    class="vessels-container__grid"
+    [rowData]="vessels$ | async"
+    [columnDefs]="vesselColumns"
+    [theme]="gridTheme"
+  />
 </div>
