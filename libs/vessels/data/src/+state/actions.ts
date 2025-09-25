@@ -5,15 +5,17 @@ export const VesselActions = {
   loadVessels: createAction('[Vessel Load vessels'),
   loadVesselsSuccess: createAction(
     '[Vessel] Load vessels success',
-    props<{ vessels: Vessel[] }>()
+    props<{ vessels: Vessel[] }>(),
   ),
   loadVesselsFailure: createAction(
     '[Vessel] Load vessels failure',
-    props<{ error: string }>()
+    props<{ error: string }>(),
   ),
 
   selectVessel: createAction(
     '[Vessel] Select vessel',
-    props<{ vesselId: string }>()
+    props<{ vesselId: number | undefined }>(),
   ),
+
+  clearSelectedVessel: createAction('[Vessel] Clear selected vessel'),
 };

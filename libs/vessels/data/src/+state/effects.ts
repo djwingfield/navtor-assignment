@@ -22,9 +22,10 @@ export class VesselEffects {
     this.actions$.pipe(
       ofType(VesselActions.loadVessels),
       concatLatestFrom(() => this.store.select(selectVesselState)),
-      delay(3000),
       switchMap(([action, { vessels, hasLoaded }]) =>
-        hasLoaded ? of(vessels) : this.vesselsHttpService.getVessels()
+        hasLoaded
+          ? of(vessels)
+          : this.vesselsHttpService.getVessels().pipe(delay(3000))
       ),
       map((vessels) => VesselActions.loadVesselsSuccess({ vessels })),
       catchError((error) =>

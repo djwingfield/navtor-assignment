@@ -1,0 +1,9 @@
+.emissions-container {
+  &__chart {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    border-radius: var(--p-select-border-radius);
+    overflow: hidden;
+  }
+}

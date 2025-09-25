@@ -6,7 +6,7 @@ export const VESSELS_FEATURE_KEY = 'vessels';
 
 export interface VesselState {
   vessels: Vessel[];
-  selectedVesselId: string | undefined;
+  selectedVesselId: number | undefined;
   loading: boolean;
   hasLoaded: boolean;
   error: string | undefined;
