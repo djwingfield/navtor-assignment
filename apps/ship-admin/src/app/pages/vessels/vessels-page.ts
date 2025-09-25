@@ -27,13 +27,12 @@ export class VesselsPage {
   public readonly gridTheme = themeQuartz.withPart(colorSchemeDark);
   public readonly vesselColumns: ColDef[] = [
     { field: 'name' },
-    { field: 'type' },
-    { field: 'length' },
-    { field: 'width' },
-    { field: 'flag' },
-    { field: 'built' },
-    { field: 'deadweight' },
-    { field: 'gross_tonnage' },
+    { field: 'mmsi' },
+    { field: 'imo' },
+    { field: 'companyName' },
+    { field: 'startDate', type: 'date' },
+    { field: 'active', type: 'boolean' },
+    { field: 'vesselType' },
   ];
 
   constructor() {
