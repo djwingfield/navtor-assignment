@@ -12,6 +12,6 @@ import { MenuItem } from 'primeng/api';
 export class App {
   menuItems: MenuItem[] = [
     { label: 'Vessels', routerLink: 'vessels' },
-    { label: 'Emissions' },
+    { label: 'Emissions', routerLink: 'emissions' },
   ];
 }
