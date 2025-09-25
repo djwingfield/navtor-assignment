@@ -23,4 +23,8 @@ export class NavigationPage {
   async navigateToVessels(): Promise<void> {
     await this.vesselsLink.click();
   }
+
+  async navigateToEmissions(): Promise<void> {
+    await this.emissionsLink.click();
+  }
 }
