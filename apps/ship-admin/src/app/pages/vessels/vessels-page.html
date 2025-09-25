@@ -1,9 +1,9 @@
 <div class="vessels-container">
   <h2>Vessels</h2>
 
-  @if (loading$ |async) {
+  @if (loading$ | async) {
   <p-progress-spinner></p-progress-spinner>
-  } @else if (error$ | async; as error) { {{error}} } @else {
+  } @else if (error$ | async; as error) { {{ error }} } @else {
   <ag-grid-angular
     class="vessels-container__grid"
     [rowData]="vessels$ | async"
