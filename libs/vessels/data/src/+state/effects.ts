@@ -3,7 +3,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { concatLatestFrom } from '@ngrx/operators';
 import { VesselsHttpService } from '../services/vessels-http.service';
 import { VesselActions } from './actions';
-import { catchError, map, of, switchMap } from 'rxjs';
+import { catchError, delay, map, of, switchMap } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { selectAllVessels, selectVesselState } from './selectors';
 
@@ -22,6 +22,7 @@ export class VesselEffects {
     this.actions$.pipe(
       ofType(VesselActions.loadVessels),
       concatLatestFrom(() => this.store.select(selectVesselState)),
+      delay(3000),
       switchMap(([action, { vessels, hasLoaded }]) =>
         hasLoaded ? of(vessels) : this.vesselsHttpService.getVessels()
       ),
