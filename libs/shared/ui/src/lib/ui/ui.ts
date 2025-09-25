@@ -5,5 +5,6 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './ui.html',
   styleUrl: './ui.css',
+  standalone: true,
 })
-export class Ui {}
+export class TestComponent {}
