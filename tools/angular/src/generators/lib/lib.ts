@@ -1,21 +1,17 @@
-import {
-  addProjectConfiguration,
-  formatFiles,
-  generateFiles,
-  Tree,
-} from '@nx/devkit';
-import * as path from 'path';
+import { formatFiles, Tree } from '@nx/devkit';
+import { libraryGenerator } from '@nx/angular/generators';
 import { LibGeneratorSchema } from './schema';
 
-export async function libGenerator(tree: Tree, options: LibGeneratorSchema) {
-  const projectRoot = `libs/${options.name}`;
-  addProjectConfiguration(tree, options.name, {
-    root: projectRoot,
-    projectType: 'library',
-    sourceRoot: `${projectRoot}/src`,
-    targets: {},
+export async function libGenerator(
+  tree: Tree,
+  { scope, name, type }: LibGeneratorSchema
+) {
+  await libraryGenerator(tree, {
+    directory: `libs/${scope}/${name}/${type}`,
+    importPath: `@navtor-assignment/${scope}/${name}/${type}`,
+    standalone: true,
+    tags: `type:${type}`,
   });
-  generateFiles(tree, path.join(__dirname, 'files'), projectRoot, options);
   await formatFiles(tree);
 }
 

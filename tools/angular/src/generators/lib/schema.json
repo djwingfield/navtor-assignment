@@ -1,18 +1,26 @@
 {
-  "$schema": "https://json-schema.org/schema",
-  "$id": "Lib",
-  "title": "",
+  "$schema": "http://json-schema.org/schema",
+  "$id": "lib",
+  "cli": "nx",
   "type": "object",
   "properties": {
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Scope of the library",
+      "x-prompt": "What is the scope of the new library?"
+    },
     "name": {
       "type": "string",
-      "description": "",
-      "$default": {
-        "$source": "argv",
-        "index": 0
-      },
-      "x-prompt": "What name would you like to use?"
+      "minLength": 1,
+      "description": "Name of the library",
+      "x-prompt": "What is the name of the new library?"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["feature", "ui", "data", "util"],
+      "description": "Type of the library",
+      "x-prompt": "What is the type of the new library?"
     }
-  },
-  "required": ["name"]
+  }
 }
