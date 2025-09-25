@@ -6,9 +6,10 @@ export async function libGenerator(
   tree: Tree,
   { scope, name, type }: LibGeneratorSchema
 ) {
+  const path = [scope, name, type].filter((s) => !!s).join('/');
   await libraryGenerator(tree, {
-    directory: `libs/${scope}/${name}/${type}`,
-    importPath: `@navtor-assignment/${scope}/${name}/${type}`,
+    directory: `libs/${path}`,
+    importPath: `@navtor-assignment/${path}`,
     standalone: true,
     tags: `type:${type}`,
   });

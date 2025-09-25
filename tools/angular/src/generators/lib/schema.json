@@ -12,7 +12,6 @@
     },
     "name": {
       "type": "string",
-      "minLength": 1,
       "description": "Name of the library",
       "x-prompt": "What is the name of the new library?"
     },
