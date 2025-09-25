@@ -14,5 +14,7 @@ test.describe('Navigation', () => {
     await navigationPage.verifyNavigationVisible();
 
     await expect(navigationPage.brandTitle).toBeVisible();
+    await expect(navigationPage.vesselsLink).toBeVisible();
+    await expect(navigationPage.emissionsLink).toBeVisible();
   });
 });
