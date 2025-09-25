@@ -4,7 +4,7 @@
   </ng-template>
   <ng-template #item let-item>
     @let testid = `nav-${item.label.toLowerCase()}`;
-    <a [attr.data-testid]="testid">
+    <a [attr.data-testid]="testid" [routerLink]="item.routerLink">
       <span>{{ item.label }}</span>
     </a>
   </ng-template>
