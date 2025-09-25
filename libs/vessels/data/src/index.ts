@@ -1,1 +1,1 @@
-export * from './lib/data/data';
+export * from './services/vessels-http.service';

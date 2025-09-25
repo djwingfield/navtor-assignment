@@ -1,1 +1,9 @@
-<p>vessels-page works!</p>
+<div class="vessels-container">
+  <h2>Vessels</h2>
+
+  @for (vessel of vessels$ | async; track $index) {
+  <h3>{{ vessel.name }}</h3>
+  <p>Type: {{ vessel.type }}</p>
+  <p>ID: {{ vessel.id }}</p>
+  }
+</div>
