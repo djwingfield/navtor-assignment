@@ -9,7 +9,7 @@ import { providePrimeNG } from 'primeng/config';
 import Aura from '@primeuix/themes/aura';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
-
+import { provideHighcharts } from 'highcharts-angular';
 import { appRoutes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
 import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community';
@@ -30,5 +30,10 @@ export const appConfig: ApplicationConfig = {
     provideStore(),
     provideEffects(),
     provideHttpClient(),
+    provideHighcharts({
+      modules: () => {
+        return [import('highcharts/esm/themes/dark-unica')];
+      },
+    }),
   ],
 };
