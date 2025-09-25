@@ -1,7 +1,6 @@
 <p-menubar [model]="menuItems">
   <ng-template #start>
     <span data-testid="nav-brand"> Navtor Admin </span>
-    <lib-ui></lib-ui>
   </ng-template>
   <ng-template #item let-item>
     @let testid = `nav-${item.label.toLowerCase()}`;

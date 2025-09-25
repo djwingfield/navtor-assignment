@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { Nav } from './nav/nav';
+import { Nav } from '@navtor-assignment/shared/ui';
 
 @Component({
   imports: [RouterModule, Nav],
