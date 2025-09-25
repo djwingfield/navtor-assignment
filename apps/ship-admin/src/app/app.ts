@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Nav } from '@navtor-assignment/shared/ui';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   imports: [RouterModule, Nav],
@@ -9,5 +10,5 @@ import { Nav } from '@navtor-assignment/shared/ui';
   styleUrl: './app.scss',
 })
 export class App {
-  protected title = 'ship-admin';
+  menuItems: MenuItem[] = [{ label: 'Vessels' }];
 }

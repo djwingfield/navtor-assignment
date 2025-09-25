@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { MenubarModule } from 'primeng/menubar';
 
@@ -9,5 +9,5 @@ import { MenubarModule } from 'primeng/menubar';
   styleUrl: './nav.scss',
 })
 export class Nav {
-  menuItems: MenuItem[] = [{ label: 'Vessels' }];
+  menuItems = input<MenuItem[]>();
 }
