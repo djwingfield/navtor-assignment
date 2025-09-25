@@ -1,0 +1,21 @@
+{
+  "name": "lib-vessels-emissions-data",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/vessels/emissions/data/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": ["type:data"],
+  "targets": {
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
+      "options": {
+        "jestConfig": "libs/vessels/emissions/data/jest.config.ts",
+        "tsConfig": "libs/vessels/emissions/data/tsconfig.spec.json"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}

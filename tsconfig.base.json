@@ -17,7 +17,10 @@
     "paths": {
       "@navtor-assignment/angular": ["tools/angular/src/index.ts"],
       "@navtor-assignment/shared/ui": ["libs/shared/ui/src/index.ts"],
-      "@navtor-assignment/vessels/data": ["libs/vessels/data/src/index.ts"]
+      "@navtor-assignment/vessels/data": ["libs/vessels/data/src/index.ts"],
+      "@navtor-assignment/vessels/emissions/data": [
+        "libs/vessels/emissions/data/src/index.ts"
+      ]
     }
   },
   "exclude": ["node_modules", "tmp"]
