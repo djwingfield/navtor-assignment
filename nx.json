@@ -76,6 +76,11 @@
     "@nx/plugin:plugin": {
       "linter": "eslint",
       "unitTestRunner": "jest"
+    },
+    "@nx/angular:library": {
+      "linter": "eslint",
+      "unitTestRunner": "jest",
+      "strict": false
     }
   }
 }

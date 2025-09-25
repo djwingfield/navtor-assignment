@@ -15,7 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@navtor-assignment/angular": ["tools/angular/src/index.ts"]
+      "@navtor-assignment/angular": ["tools/angular/src/index.ts"],
+      "@navtor-assignment/shared/ui": ["libs/shared/ui/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
