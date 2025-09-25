@@ -19,4 +19,8 @@ export class NavigationPage {
     await this.vesselsLink.waitFor({ state: 'visible' });
     await this.emissionsLink.waitFor({ state: 'visible' });
   }
+
+  async navigateToVessels(): Promise<void> {
+    await this.vesselsLink.click();
+  }
 }

@@ -17,4 +17,10 @@ test.describe('Navigation', () => {
     await expect(navigationPage.vesselsLink).toBeVisible();
     await expect(navigationPage.emissionsLink).toBeVisible();
   });
+
+  test('should navigate to vessels page', async () => {
+    await navigationPage.navigateToVessels();
+
+    await expect(navigationPage.page).toHaveURL('/vessels');
+  });
 });
