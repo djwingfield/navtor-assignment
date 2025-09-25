@@ -1,1 +1,19 @@
-<p>emissions-page works!</p>
+<div class="emissions-container">
+  <h2>Emmissions</h2>
+
+  @let vessels = vessels$ | async; @if(error$ | async; as error) { {{ error }} }
+  @else if (vessels) {
+  <p-floatlabel class="w-full" variant="in">
+    <p-select
+      inputId="selectedVesselLabel"
+      class="w-full"
+      [formControl]="selectedVessel"
+      [loading]="loading$ | async"
+      [disabled]="!!(loading$ | async)"
+      [options]="vessels"
+      optionLabel="name"
+    ></p-select>
+    <label for="selectedVesselLabel">Select Vessel</label>
+  </p-floatlabel>
+  }
+</div>
